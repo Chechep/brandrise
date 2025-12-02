@@ -1,10 +1,17 @@
-import { StrictMode } from 'react'
+import React from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter as Router } from 'react-router-dom'
+import App from './App'
+import ThemeProvider from './context/ThemeContext'
 import './index.css'
-import App from './App.jsx'
+
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+<React.StrictMode>
+<ThemeProvider>
+<Router>
+<App />
+</Router>
+</ThemeProvider>
+</React.StrictMode>
 )
